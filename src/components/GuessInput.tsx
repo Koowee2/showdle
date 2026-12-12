@@ -19,7 +19,7 @@ export const GuessInput = ({ onGuess, disabled = false, placeholder = "Enter you
 
   useEffect(() => {
     if (guess.length > 0) {
-      const filtered = suggestions.filter(suggestion =>
+      const filtered = Array.from(new Set(suggestions)).filter(suggestion =>
         suggestion.toLowerCase().includes(guess.toLowerCase())
       );
       setFilteredSuggestions(filtered);
